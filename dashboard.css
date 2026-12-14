@@ -1,0 +1,654 @@
+/* Estrutura Principal fiel ao layout Bento OS */
+.os-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Faixa Superior Marmorizada Esmeralda & Ouro */
+.os-top-banner {
+  background-color: var(--emerald-950);
+  background-image: var(--marble-emerald);
+  background-size: cover;
+  border-bottom: 1px solid rgba(242, 220, 148, 0.45);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.os-top-banner .brand-title {
+  font-size: 1.35rem;
+  color: var(--gold-300);
+}
+
+/* Sub-barra Translúcida de Pesquisa & Status do Banco */
+.os-subbar {
+  background: linear-gradient(90deg, rgba(12, 84, 66, 0.72) 0%, rgba(18, 112, 88, 0.52) 55%, rgba(255, 255, 255, 0.65) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-left: 268px;
+}
+
+.search-pill-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  padding: 7px 14px;
+  width: 100%;
+  max-width: 390px;
+  box-shadow: 0 2px 8px rgba(4, 36, 28, 0.06);
+}
+
+.search-shortcut {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--emerald-800);
+  background: var(--emerald-50);
+  border: 1px solid rgba(18, 112, 88, 0.25);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.search-pill-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.db-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-card-strong);
+  border: 1px solid var(--border-gold-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--emerald-900);
+  box-shadow: 0 2px 8px rgba(4, 36, 28, 0.06);
+}
+
+.db-active-badge .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald-600);
+  box-shadow: 0 0 0 3px rgba(25, 140, 111, 0.24);
+}
+
+/* Corpo Inferior: Sidebar Esmeralda + Conteúdo Bento */
+.os-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+/* Sidebar Marmorizada Esmeralda */
+.os-sidebar {
+  background-color: var(--emerald-950);
+  background-image: var(--marble-emerald);
+  background-size: cover;
+  border-right: 1px solid rgba(242, 220, 148, 0.45);
+  padding: 24px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 22px;
+  color: var(--gold-300);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white-pure);
+}
+
+/* Aba Ativa em Branco & Ouro Suave */
+.menu-link.active {
+  background: linear-gradient(90deg, #ffffff 0%, #f5eedb 100%);
+  color: var(--emerald-950);
+  font-weight: 700;
+  border: 1px solid var(--gold-400);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.menu-link.active svg {
+  color: var(--emerald-800);
+}
+
+.sidebar-profile {
+  margin-top: 24px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: rgba(3, 24, 18, 0.68);
+  border: 1px solid rgba(242, 220, 148, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  color: var(--emerald-950);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-text strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--white-pure);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-text span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--gold-300);
+}
+
+.btn-exit {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 220, 148, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-exit:hover {
+  background: rgba(220, 38, 38, 0.28);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+/* Área Principal do Painel */
+.os-main {
+  padding: 24px 28px 36px;
+  max-width: 1460px;
+  width: 100%;
+}
+
+.dashboard-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.dashboard-title-bar h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--emerald-950);
+  line-height: 1.15;
+}
+
+.dashboard-title-bar p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.title-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.campus-info {
+  text-align: right;
+  line-height: 1.25;
+}
+
+.campus-info strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--emerald-950);
+}
+
+.campus-info span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Cards Bento Translúcidos com Borda Dourada */
+.bento-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-gold-strong);
+}
+
+/* Linha 1: 4 Cards KPI */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.kpi-flex {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpi-title {
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--emerald-950);
+}
+
+.kpi-big-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--emerald-950);
+  line-height: 1.1;
+  margin: 6px 0 10px;
+}
+
+.kpi-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--emerald-50);
+  border: 1px solid rgba(18, 112, 88, 0.22);
+  color: var(--emerald-800);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.kpi-note {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.kpi-bug-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--emerald-50);
+  border: 1px solid var(--border-gold);
+  color: var(--emerald-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+}
+
+/* Linha 2: Tabela + Donut + Mapa */
+.middle-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--emerald-950);
+  margin-bottom: 14px;
+}
+
+/* Tabela de Espécimes */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--emerald-900);
+  background: rgba(18, 112, 88, 0.08);
+  padding: 9px 12px;
+}
+
+.data-table th:first-child { border-radius: 8px 0 0 8px; }
+.data-table th:last-child { border-radius: 0 8px 8px 0; text-align: right; }
+
+.data-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(197, 155, 39, 0.22);
+  font-size: 0.86rem;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sp-name {
+  display: block;
+  font-weight: 700;
+  color: var(--emerald-950);
+}
+
+.sp-latin {
+  display: block;
+  font-size: 0.76rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.sp-id {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--emerald-900);
+}
+
+.td-right {
+  text-align: right;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-vivo {
+  background: var(--emerald-100);
+  color: var(--emerald-900);
+  border: 1px solid var(--emerald-600);
+}
+
+.badge-preservado {
+  background: var(--gold-100);
+  color: var(--gold-700);
+  border: 1px solid var(--gold-500);
+}
+
+.badge-montado {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #d97706;
+}
+
+.badge-alcool {
+  background: #e6f4f1;
+  color: #064e3b;
+  border: 1px solid #0d9488;
+}
+
+/* Donut Chart */
+.donut-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.legend-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  font-size: 0.76rem;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legend-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+}
+
+.dot-color {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Mapa de Expedições */
+.map-frame {
+  position: relative;
+  height: 215px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: #f2f6f4;
+}
+
+.map-coords-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: var(--glass-card-strong);
+  border: 1px solid var(--border-gold-strong);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--emerald-950);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Linha 3: Estudos em Curso */
+.bottom-study-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.study-details h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--emerald-950);
+  margin: 4px 0;
+}
+
+.study-details p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.study-meter {
+  flex: 1;
+  min-width: 260px;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.meter-track {
+  flex: 1;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--emerald-100);
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 84%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--emerald-950) 0%, var(--emerald-700) 65%, var(--gold-400) 100%);
+}
+
+.meter-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--emerald-950);
+}
+
+/* Modal Nova Coleta */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 36, 28, 0.55);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--glass-card-strong);
+  border: 1px solid var(--gold-500);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
+}
+
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.modal-top h2 {
+  font-size: 1.25rem;
+  color: var(--emerald-950);
+}
+
+.btn-close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.modal-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .middle-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .os-subbar {
+    padding-left: 20px;
+  }
+  .os-body {
+    grid-template-columns: 1fr;
+  }
+  .os-sidebar {
+    display: none;
+  }
+}
